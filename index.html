@@ -1,0 +1,1565 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UV100</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    width: 100%; height: 100%;
+    overflow: hidden;
+    background: #000;
+    font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+  }
+
+  /* ===== 页面容器 ===== */
+  .pages-wrapper {
+    width: 100%; height: 100vh;
+    transition: transform 0.8s cubic-bezier(0.77, 0, 0.175, 1);
+  }
+
+  .page {
+    width: 100vw; height: 100vh;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* ===== 第一页 ===== */
+  .page-1 {
+    background: #000;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding-top: 20vh;
+  }
+
+  .page-1-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  .page-1-bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.5);
+  }
+
+  .page-1-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.5) 50%, rgba(0,0,0,0.9) 100%);
+  }
+
+  .page-1 .title {
+    font-size: clamp(48px, 10vw, 120px);
+    font-weight: 900;
+    color: #fff;
+    text-shadow:
+      0 0 10px rgba(255,255,255,0.4),
+      0 0 30px rgba(255,255,255,0.15),
+      0 0 60px rgba(255,255,255,0.06);
+    letter-spacing: 0.15em;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeUp 1.2s ease forwards 0.3s;
+    z-index: 1;
+  }
+
+  .page-1 .slogan {
+    font-size: clamp(16px, 2.5vw, 28px);
+    color: rgba(255,255,255,0.85);
+    text-shadow:
+      0 0 8px rgba(255,255,255,0.25),
+      0 0 20px rgba(255,255,255,0.08);
+    letter-spacing: 0.3em;
+    margin-top: 24px;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 1.2s ease forwards 0.9s;
+    z-index: 1;
+  }
+
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .arrow-down {
+    position: absolute;
+    bottom: 48px;
+    left: 50%;
+    transform: translateX(-50%);
+    cursor: pointer;
+    opacity: 0;
+    animation: fadeUp 1s ease forwards 1.6s;
+    z-index: 1;
+  }
+
+  .arrow-down svg {
+    width: 36px; height: 36px;
+    fill: none;
+    stroke: rgba(255,255,255,0.7);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    filter: drop-shadow(0 0 6px rgba(255,255,255,0.4));
+    animation: bounce 2s ease infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(10px); }
+  }
+
+  /* ===== 第二页 ===== */
+  .page-2 {
+    background: #000;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-left: 10vw;
+    position: relative;
+  }
+
+  .page-2-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  .page-2-bg img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.55);
+  }
+
+  .page-2-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.5) 40%, rgba(0,0,0,0.2) 70%, rgba(0,0,0,0.08) 100%);
+    z-index: 1;
+  }
+
+  .page-2-fade {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background: #000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.8s ease;
+  }
+
+  .page-2-fade.show {
+    opacity: 1;
+  }
+
+  .page-2 .big-title {
+    font-size: clamp(36px, 6vw, 72px);
+    font-weight: 800;
+    color: #fff;
+    text-shadow:
+      0 0 10px rgba(255,255,255,0.35),
+      0 0 30px rgba(255,255,255,0.12);
+    margin-bottom: 48px;
+    opacity: 0;
+    transform: translateX(-40px);
+    transition: all 0.8s ease;
+    position: relative;
+    z-index: 3;
+  }
+
+  .page-2 .features {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    position: relative;
+    z-index: 3;
+  }
+
+  .page-2 .feature-item {
+    font-size: clamp(16px, 2.2vw, 26px);
+    color: rgba(255,255,255,0.75);
+    text-shadow: 0 0 6px rgba(255,255,255,0.12);
+    letter-spacing: 0.1em;
+    opacity: 0;
+    transform: translateX(-30px);
+    transition: all 0.6s ease;
+  }
+
+  .page-2 .feature-item::before {
+    content: '—';
+    margin-right: 12px;
+    color: rgba(255,255,255,0.4);
+  }
+
+  .page-2.active .big-title {
+    opacity: 1;
+    transform: translateX(0);
+    transition-delay: 0.2s;
+  }
+
+  .page-2.active .feature-item:nth-child(1) {
+    opacity: 1; transform: translateX(0); transition-delay: 0.5s;
+  }
+  .page-2.active .feature-item:nth-child(2) {
+    opacity: 1; transform: translateX(0); transition-delay: 0.7s;
+  }
+  .page-2.active .feature-item:nth-child(3) {
+    opacity: 1; transform: translateX(0); transition-delay: 0.9s;
+  }
+
+  /* ===== 第三页 ===== */
+  .page-3 {
+    background: #000;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-left: 10vw;
+    position: relative;
+  }
+
+  .page-3-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: #000;
+  }
+
+  .page-3-bg-layer {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    filter: brightness(0.4);
+    transition: opacity 0.8s ease;
+    opacity: 0;
+  }
+
+  .page-3-bg-layer.active {
+    opacity: 1;
+  }
+
+  .page-3-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.55) 40%, rgba(0,0,0,0.2) 70%, rgba(0,0,0,0.05) 100%);
+  }
+
+  .page-3 .benefit-title {
+    font-size: clamp(36px, 6vw, 72px);
+    font-weight: 800;
+    color: #fff;
+    text-shadow:
+      0 0 10px rgba(255,255,255,0.35),
+      0 0 30px rgba(255,255,255,0.12);
+    margin-bottom: 48px;
+    opacity: 0;
+    transform: translateX(-40px);
+    transition: all 0.8s ease;
+    position: relative;
+    z-index: 1;
+  }
+
+  .page-3 .benefits {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .page-3 .benefit-item {
+    display: inline-block;
+    font-size: clamp(16px, 2.2vw, 26px);
+    color: rgba(255,255,255,0.75);
+    text-shadow: 0 0 6px rgba(255,255,255,0.12);
+    letter-spacing: 0.1em;
+    opacity: 0;
+    transform: translateX(-30px);
+    cursor: pointer;
+    vertical-align: middle;
+    transform-origin: left center;
+    transition: color 0.3s ease, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.5s ease;
+    position: relative;
+  }
+
+  .page-3 .benefit-item.show {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .page-3 .benefit-item.show:hover {
+    color: #fff;
+  }
+
+  .page-3 .benefit-item.show:active {
+    transform: scale(0.96);
+  }
+
+  .page-3 .benefit-item::before {
+    content: '—';
+    margin-right: 12px;
+    color: rgba(255,255,255,0.4);
+  }
+
+  .page-3 .benefit-item .click-hint {
+    display: inline-block;
+    font-size: 0.6em;
+    color: rgba(255,255,255,0.3);
+    margin-left: 8px;
+    vertical-align: middle;
+    animation: hintPulse 2s ease-in-out infinite;
+    transition: opacity 0.3s ease;
+  }
+
+  .page-3 .benefit-item.expanded .click-hint {
+    opacity: 0;
+  }
+
+  @keyframes hintPulse {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 0.7; }
+  }
+
+  .benefit-detail {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.4s ease, margin-top 0.4s ease;
+    opacity: 0;
+    margin-top: 0;
+    margin-left: 24px;
+  }
+
+  .benefit-detail.show {
+    max-height: 120px;
+    opacity: 1;
+    margin-top: 12px;
+  }
+
+  .benefit-detail .detail-text {
+    font-size: clamp(14px, 1.8vw, 22px);
+    color: rgba(255,255,255,0.6);
+    letter-spacing: 0.05em;
+    line-height: 1.8;
+  }
+
+  .benefit-detail .price-original {
+    text-decoration: line-through;
+    color: rgba(255,255,255,0.35);
+    margin-right: 12px;
+  }
+
+  .benefit-detail .price-discount {
+    color: #ff6b6b;
+    font-weight: 700;
+    font-size: clamp(18px, 2.2vw, 28px);
+  }
+
+  .benefit-detail .price-tag {
+    display: inline-block;
+    background: rgba(255,107,107,0.2);
+    color: #ff6b6b;
+    padding: 2px 10px;
+    border-radius: 4px;
+    font-size: clamp(12px, 1.4vw, 16px);
+    margin-left: 10px;
+    vertical-align: middle;
+  }
+
+  .benefit-btns {
+    display: flex;
+    gap: 16px;
+  }
+
+  .benefit-btn {
+    padding: 8px 24px;
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 8px;
+    background: rgba(255,255,255,0.06);
+    color: rgba(255,255,255,0.8);
+    font-size: clamp(13px, 1.6vw, 18px);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    letter-spacing: 0.08em;
+  }
+
+  .benefit-btn:hover {
+    background: rgba(255,255,255,0.15);
+    border-color: rgba(255,255,255,0.5);
+  }
+
+  .benefit-btn.active {
+    background: rgba(255,255,255,0.2);
+    border-color: rgba(255,255,255,0.6);
+    color: #fff;
+  }
+
+  .page-3.active .benefit-title {
+    opacity: 1;
+    transform: translateX(0);
+    transition-delay: 0.2s;
+  }
+
+  /* ===== 第四页 ===== */
+  .page-4 {
+    background: #000;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 1200px;
+  }
+
+  .card-carousel {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+  }
+
+  .card {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 280px;
+    height: 380px;
+    border-radius: 16px;
+    overflow: hidden;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.12);
+    cursor: pointer;
+    will-change: transform, opacity, filter;
+  }
+
+  .card img {
+    width: 100%;
+    height: 75%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .card .card-label {
+    height: 25%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    color: rgba(255,255,255,0.8);
+    letter-spacing: 0.1em;
+    padding: 0 8px;
+    text-align: center;
+    background: rgba(0,0,0,0.4);
+  }
+
+  .page4-text {
+    position: absolute;
+    bottom: 6vh;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: clamp(14px, 2vw, 24px);
+    font-weight: 600;
+    color: rgba(255,255,255,0.7);
+    text-shadow:
+      0 0 8px rgba(255,255,255,0.3),
+      0 0 20px rgba(255,255,255,0.1);
+    letter-spacing: 0.15em;
+    white-space: nowrap;
+    z-index: 10;
+    pointer-events: none;
+  }
+
+  /* ===== 第五页 ===== */
+  .page-5 {
+    background: #000;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    padding-bottom: 8vh;
+  }
+
+  .page-5 .ending-title {
+    font-size: clamp(36px, 7vw, 80px);
+    font-weight: 800;
+    color: #fff;
+    text-shadow:
+      0 0 10px rgba(255,255,255,0.35),
+      0 0 30px rgba(255,255,255,0.12);
+    letter-spacing: 0.15em;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease;
+    z-index: 2;
+    text-align: center;
+    position: relative;
+  }
+
+  .page-5 .ending-title::after {
+    content: '2025，与您会面';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    transform: scaleY(-1);
+    -webkit-mask-image: linear-gradient(transparent 10%, rgba(0,0,0,0.25) 90%);
+    mask-image: linear-gradient(transparent 10%, rgba(0,0,0,0.25) 90%);
+    opacity: 0.3;
+    pointer-events: none;
+  }
+
+  .page-5 .ending-subtitle {
+    font-size: clamp(16px, 2.5vw, 28px);
+    color: rgba(255,255,255,0.75);
+    text-shadow:
+      0 0 8px rgba(255,255,255,0.25),
+      0 0 20px rgba(255,255,255,0.08);
+    letter-spacing: 0.2em;
+    margin-top: 28px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.8s ease 0.3s;
+    z-index: 2;
+    position: relative;
+  }
+
+  .page-5 .ending-subtitle::after {
+    content: '期待与您共同探索更多时尚';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    transform: scaleY(-1);
+    -webkit-mask-image: linear-gradient(transparent 10%, rgba(0,0,0,0.2) 90%);
+    mask-image: linear-gradient(transparent 10%, rgba(0,0,0,0.2) 90%);
+    opacity: 0.25;
+    pointer-events: none;
+  }
+
+  .page-5 .ring-carousel {
+    position: absolute;
+    top: 8vh;
+    left: 0;
+    right: 0;
+    height: 55vh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    z-index: 0;
+  }
+
+  .page-5 .ring-track {
+    display: flex;
+    gap: clamp(16px, 2.5vw, 36px);
+    will-change: transform;
+  }
+
+  .page-5 .ring-item {
+    flex-shrink: 0;
+    width: clamp(180px, 22vw, 320px);
+    height: clamp(120px, 15vw, 220px);
+    border-radius: 12px;
+    overflow: hidden;
+    filter: brightness(0.5);
+  }
+
+  .page-5 .ring-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .page-5.active .ending-title {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .page-5.active .ending-subtitle {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* 页码指示器 */
+  .page-indicator {
+    position: fixed;
+    right: 24px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .page-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.25);
+    cursor: pointer;
+    transition: all 0.4s ease;
+  }
+
+  .page-dot.active {
+    background: #fff;
+    box-shadow: 0 0 8px rgba(255,255,255,0.6);
+    transform: scale(1.3);
+  }
+
+  /* ===== QSC 弹窗 ===== */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.75);
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+  }
+
+  .modal-overlay.show {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .modal-box {
+    width: min(90vw, 520px);
+    background: rgba(20,20,20,0.95);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 20px;
+    overflow: hidden;
+    transform: scale(0.9);
+    transition: transform 0.4s ease;
+    position: relative;
+  }
+
+  .modal-overlay.show .modal-box {
+    transform: scale(1);
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 14px;
+    right: 18px;
+    width: 32px;
+    height: 32px;
+    border: none;
+    background: rgba(255,255,255,0.1);
+    border-radius: 50%;
+    color: rgba(255,255,255,0.7);
+    font-size: 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+    z-index: 10;
+  }
+
+  .modal-close:hover {
+    background: rgba(255,255,255,0.2);
+  }
+
+  /* 轮播区域 - Cover Flow 风格 */
+  .modal-carousel {
+    position: relative;
+    width: 100%;
+    height: 320px;
+    overflow: hidden;
+    background: #111;
+    perspective: 800px;
+  }
+
+  .modal-carousel-item {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 300px;
+    height: 200px;
+    border-radius: 12px;
+    overflow: hidden;
+    will-change: transform, opacity, filter;
+    pointer-events: none;
+  }
+
+  .modal-carousel-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .modal-carousel-dots {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+  }
+
+  .modal-carousel-dots span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.35);
+    transition: all 0.3s;
+  }
+
+  .modal-carousel-dots span.active {
+    background: #fff;
+    transform: scale(1.3);
+  }
+
+  /* 弹窗信息区 */
+  .modal-info {
+    padding: 28px 32px 32px;
+    position: relative;
+  }
+
+  .modal-product-name {
+    font-size: 24px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 12px;
+    letter-spacing: 0.08em;
+  }
+
+  .modal-price {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+
+  .modal-price .original {
+    text-decoration: line-through;
+    color: rgba(255,255,255,0.35);
+    font-size: 18px;
+  }
+
+  .modal-price .discount {
+    color: #ff6b6b;
+    font-weight: 700;
+    font-size: 28px;
+  }
+
+  .modal-price .tag {
+    display: inline-block;
+    background: rgba(255,107,107,0.2);
+    color: #ff6b6b;
+    padding: 2px 10px;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .modal-buy-btn {
+    padding: 10px 32px;
+    border: none;
+    border-radius: 12px;
+    background: #fff;
+    color: #000;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.2s;
+    position: absolute;
+    right: 32px;
+    bottom: 32px;
+  }
+
+  .modal-buy-btn:hover {
+    opacity: 0.9;
+    transform: scale(1.02);
+  }
+</style>
+</head>
+<body>
+
+<div class="pages-wrapper" id="wrapper">
+
+  <!-- 第一页 -->
+  <div class="page page-1" data-index="0">
+    <div class="page-1-bg">
+      <img src="images/示例.jpg" alt="">
+    </div>
+    <div class="title">UV100</div>
+    <div class="slogan">您的眼睛选择我们，我们守护您的眼睛</div>
+    <div class="arrow-down" onclick="goPage(1)">
+      <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+  </div>
+
+  <!-- 第二页 -->
+  <div class="page page-2" data-index="1">
+    <div class="page-2-bg">
+      <img src="images/示例2.jpg" alt="" id="page2Img">
+    </div>
+    <div class="page-2-fade" id="page2Fade"></div>
+    <div class="big-title">为何选择我们？</div>
+    <div class="features">
+      <div class="feature-item">多项专利保护</div>
+      <div class="feature-item">遮蔽率99.99%</div>
+      <div class="feature-item">设计美丽简洁</div>
+    </div>
+  </div>
+
+  <!-- 第三页 -->
+  <div class="page page-3" data-index="2">
+    <div class="page-3-bg" id="page3Bg">
+      <div class="page-3-bg-layer" id="page3BgLayerA"></div>
+      <div class="page-3-bg-layer" id="page3BgLayerB"></div>
+    </div>
+    <div class="benefit-title">选择我们，您将得到…</div>
+    <div class="benefits">
+      <div class="benefit-item" id="benefit1">
+        比线下购买更低的价格<span class="click-hint">点击查看</span>
+        <div class="benefit-detail" id="detail1">
+          <span class="detail-text">
+            <span class="price-original">¥273</span>
+            <span class="price-discount">¥219</span>
+            <span class="price-tag">20%OFF</span>
+          </span>
+        </div>
+      </div>
+      <div class="benefit-item" id="benefit2">
+        优质的线上线下售后服务<span class="click-hint">点击查看</span>
+        <div class="benefit-detail" id="detail2">
+          <span class="detail-text">线下门店超10000家，24小时人工客服在线</span>
+        </div>
+      </div>
+      <div class="benefit-item" id="benefit3">
+        以及脑海中的柔和景色<span class="click-hint">点击查看</span>
+        <div class="benefit-detail" id="detail3">
+          <div class="benefit-btns">
+            <button class="benefit-btn" id="btnBefore">佩戴前</button>
+            <button class="benefit-btn" id="btnAfter">佩戴后</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 第四页 -->
+  <div class="page page-4" data-index="3">
+    <div class="page4-text">选择您的沙滩护眼助手</div>
+    <div class="card-carousel" id="cardCarousel"></div>
+  </div>
+
+  <!-- 第五页 -->
+  <div class="page page-5" data-index="4">
+    <div class="ring-carousel">
+      <div class="ring-track" id="ringTrack"></div>
+    </div>
+    <div class="ending-title">2025，与您会面</div>
+    <div class="ending-subtitle">期待与您共同探索更多时尚</div>
+  </div>
+
+</div>
+
+<!-- 页码指示器 -->
+<div class="page-indicator">
+  <div class="page-dot active" onclick="goPage(0)"></div>
+  <div class="page-dot" onclick="goPage(1)"></div>
+  <div class="page-dot" onclick="goPage(2)"></div>
+  <div class="page-dot" onclick="goPage(3)"></div>
+  <div class="page-dot" onclick="goPage(4)"></div>
+</div>
+
+<!-- QSC 弹窗 -->
+<div class="modal-overlay" id="qscModal">
+  <div class="modal-box">
+    <button class="modal-close" id="qscModalClose">&times;</button>
+    <div class="modal-carousel" id="qscCarousel">
+    </div>
+    <div class="modal-carousel-dots" id="qscCarouselDots"></div>
+    <div class="modal-info">
+      <div class="modal-product-name">浅色粗木框偏光镜</div>
+      <div class="modal-price">
+        <span class="original">¥273</span>
+        <span class="discount">¥219</span>
+        <span class="tag">20%OFF</span>
+      </div>
+      <button class="modal-buy-btn">购买</button>
+    </div>
+  </div>
+</div>
+
+<!-- SSC 弹窗 -->
+<div class="modal-overlay" id="sscModal">
+  <div class="modal-box">
+    <button class="modal-close" id="sscModalClose">&times;</button>
+    <div class="modal-carousel" id="sscCarousel">
+    </div>
+    <div class="modal-carousel-dots" id="sscCarouselDots"></div>
+    <div class="modal-info">
+      <div class="modal-product-name">浅色粗木框偏光镜</div>
+      <div class="modal-price">
+        <span class="original">¥273</span>
+        <span class="discount">¥219</span>
+        <span class="tag">20%OFF</span>
+      </div>
+      <button class="modal-buy-btn">购买</button>
+    </div>
+  </div>
+</div>
+
+<!-- FSX 弹窗 -->
+<div class="modal-overlay" id="fsxModal">
+  <div class="modal-box">
+    <button class="modal-close" id="fsxModalClose">&times;</button>
+    <div class="modal-carousel" id="fsxCarousel">
+    </div>
+    <div class="modal-carousel-dots" id="fsxCarouselDots"></div>
+    <div class="modal-info">
+      <div class="modal-product-name">粉色金属细框偏光镜</div>
+      <div class="modal-price">
+        <span class="original">¥273</span>
+        <span class="discount">¥219</span>
+        <span class="tag">20%OFF</span>
+      </div>
+      <button class="modal-buy-btn">购买</button>
+    </div>
+  </div>
+</div>
+
+<!-- ZSX 弹窗 -->
+<div class="modal-overlay" id="zsxModal">
+  <div class="modal-box">
+    <button class="modal-close" id="zsxModalClose">&times;</button>
+    <div class="modal-carousel" id="zsxCarousel">
+    </div>
+    <div class="modal-carousel-dots" id="zsxCarouselDots"></div>
+    <div class="modal-info">
+      <div class="modal-product-name">棕色金属细框偏光镜</div>
+      <div class="modal-price">
+        <span class="original">¥273</span>
+        <span class="discount">¥219</span>
+        <span class="tag">20%OFF</span>
+      </div>
+      <button class="modal-buy-btn">购买</button>
+    </div>
+  </div>
+</div>
+
+<!-- HSX 弹窗 -->
+<div class="modal-overlay" id="hsxModal">
+  <div class="modal-box">
+    <button class="modal-close" id="hsxModalClose">&times;</button>
+    <div class="modal-carousel" id="hsxCarousel">
+    </div>
+    <div class="modal-carousel-dots" id="hsxCarouselDots"></div>
+    <div class="modal-info">
+      <div class="modal-product-name">黑色金属细框偏光镜</div>
+      <div class="modal-price">
+        <span class="original">¥273</span>
+        <span class="discount">¥219</span>
+        <span class="tag">20%OFF</span>
+      </div>
+      <button class="modal-buy-btn">购买</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  let currentPage = 0;
+  const totalPages = 5;
+  const wrapper = document.getElementById('wrapper');
+  const dots = document.querySelectorAll('.page-dot');
+
+  function goPage(index) {
+    if (index < 0 || index >= totalPages) return;
+    if (currentPage === 2 && index !== 2) resetPage3Bg();
+    currentPage = index;
+    wrapper.style.transform = `translateY(-${index * 100}vh)`;
+    dots.forEach((d, i) => d.classList.toggle('active', i === index));
+    document.querySelector('.page-2').classList.toggle('active', index === 1);
+    document.querySelector('.page-3').classList.toggle('active', index === 2);
+    document.querySelector('.page-5').classList.toggle('active', index === 4);
+
+    if (index === 2) {
+      const items = document.querySelectorAll('.page-3 .benefit-item');
+      const delays = [500, 700, 900];
+      items.forEach((el, i) => {
+        setTimeout(() => el.classList.add('show'), delays[i]);
+      });
+    } else {
+      document.querySelectorAll('.page-3 .benefit-item').forEach(el => el.classList.remove('show'));
+    }
+  }
+
+  // ===== 第二页背景轮播 =====
+  const page2Images = [
+    'images/示例2.jpg',
+    'images/示例5.jpg',
+    'images/示例4.jpg',
+  ];
+  let page2ImgIndex = 0;
+  let page2Timer = null;
+  const page2Img = document.getElementById('page2Img');
+  const page2Fade = document.getElementById('page2Fade');
+
+  function showNextPage2Image() {
+    page2Fade.classList.add('show');
+    setTimeout(() => {
+      page2ImgIndex = (page2ImgIndex + 1) % page2Images.length;
+      page2Img.src = page2Images[page2ImgIndex];
+      page2Fade.classList.remove('show');
+    }, 800);
+  }
+
+  function startPage2Slideshow() {
+    clearInterval(page2Timer);
+    page2Timer = setInterval(showNextPage2Image, 4000);
+  }
+
+  function stopPage2Slideshow() {
+    clearInterval(page2Timer);
+  }
+
+  startPage2Slideshow();
+
+  // ===== 第三页交互 =====
+  const detail1 = document.getElementById('detail1');
+  const detail2 = document.getElementById('detail2');
+  const detail3 = document.getElementById('detail3');
+  const page3Bg = document.getElementById('page3Bg');
+  const layerA = document.getElementById('page3BgLayerA');
+  const layerB = document.getElementById('page3BgLayerB');
+  const btnBefore = document.getElementById('btnBefore');
+  const btnAfter = document.getElementById('btnAfter');
+  let activeLayer = null; // 'A' | 'B'
+  let page3BgMode = null; // null | 'before' | 'after'
+
+  function crossfadeBg(imgUrl) {
+    const nextLayer = activeLayer === 'A' ? layerB : layerA;
+    const prevLayer = activeLayer === 'A' ? layerA : layerB;
+    nextLayer.style.backgroundImage = `url(${imgUrl})`;
+    nextLayer.classList.add('active');
+    if (prevLayer) prevLayer.classList.remove('active');
+    activeLayer = activeLayer === 'A' ? 'B' : 'A';
+  }
+
+  document.getElementById('benefit1').addEventListener('click', () => {
+    const isShow = detail1.classList.toggle('show');
+    detail2.classList.remove('show');
+    detail3.classList.remove('show');
+    document.getElementById('benefit1').classList.toggle('expanded', isShow);
+    document.getElementById('benefit2').classList.remove('expanded');
+    document.getElementById('benefit3').classList.remove('expanded');
+  });
+
+  document.getElementById('benefit2').addEventListener('click', () => {
+    const isShow = detail2.classList.toggle('show');
+    detail1.classList.remove('show');
+    detail3.classList.remove('show');
+    document.getElementById('benefit2').classList.toggle('expanded', isShow);
+    document.getElementById('benefit1').classList.remove('expanded');
+    document.getElementById('benefit3').classList.remove('expanded');
+  });
+
+  document.getElementById('benefit3').addEventListener('click', () => {
+    const isShow = detail3.classList.toggle('show');
+    detail1.classList.remove('show');
+    detail2.classList.remove('show');
+    document.getElementById('benefit3').classList.toggle('expanded', isShow);
+    document.getElementById('benefit1').classList.remove('expanded');
+    document.getElementById('benefit2').classList.remove('expanded');
+  });
+
+  btnBefore.addEventListener('click', (e) => {
+    e.stopPropagation();
+    page3BgMode = 'before';
+    btnBefore.classList.add('active');
+    btnAfter.classList.remove('active');
+    crossfadeBg('images/示例6.jpg');
+  });
+
+  btnAfter.addEventListener('click', (e) => {
+    e.stopPropagation();
+    page3BgMode = 'after';
+    btnAfter.classList.add('active');
+    btnBefore.classList.remove('active');
+    crossfadeBg('images/示例7.jpg');
+  });
+
+  function resetPage3Bg() {
+    detail1.classList.remove('show');
+    detail2.classList.remove('show');
+    detail3.classList.remove('show');
+    page3BgMode = null;
+    btnBefore.classList.remove('active');
+    btnAfter.classList.remove('active');
+    layerA.classList.remove('active');
+    layerB.classList.remove('active');
+    layerA.style.backgroundImage = '';
+    layerB.style.backgroundImage = '';
+    activeLayer = null;
+  }
+
+  // ===== Cover Flow 卡片轮播 =====
+  const cardData = [
+    { label: '粗框浅色', img: 'images/K3/qsc.jpg' },
+    { label: '粗框深色', img: 'images/K3/ssc.jpg' },
+    { label: '细框粉色', img: 'images/M7/fsx.jpg' },
+    { label: '黑色细框', img: 'images/M7/hsx.jpg' },
+    { label: '细框棕色', img: 'images/M7/zsx1.jpg' },
+  ];
+
+  let carouselIndex = 0;
+  let currentOffset = 0; // 连续偏移量，0表示对齐当前索引
+  let targetOffset = 0;
+  const cardCount = cardData.length;
+  let cardElements = [];
+  let autoRotateCarousel = true;
+  let carouselSnapTimer = null;
+  const carouselSnapInterval = 3000;
+  let pendingOpenLabel = null; // 点击非中心卡片后，动画完成后自动打开弹窗
+
+  // 卡片位置参数
+  const centerGap = 320; // 中心卡片到左右第一张的间距(px)
+  const sideGap = 200;   // 侧面卡片之间的间距
+  const centerScale = 1;
+  const sideScale = 0.7;
+  const farScale = 0.55;
+  const centerBlur = 0;
+  const sideBlur = 3;
+  const farBlur = 6;
+
+  // 鼠标位置追踪
+  let mouseX = -1, mouseY = -1;
+  window.addEventListener('mousemove', e => { mouseX = e.clientX; mouseY = e.clientY; });
+
+  // 检测鼠标是否在某张可见卡片的渲染区域内
+  function isMouseOnCard() {
+    if (mouseX < 0) return false;
+    for (const card of cardElements) {
+      if (parseFloat(card.style.opacity) < 0.3) continue; // 跳过几乎不可见的卡片
+      const rect = card.getBoundingClientRect();
+      if (mouseX >= rect.left && mouseX <= rect.right && mouseY >= rect.top && mouseY <= rect.bottom) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  function createCards() {
+    const carousel = document.getElementById('cardCarousel');
+    carousel.innerHTML = '';
+    cardElements = [];
+
+    cardData.forEach((d, i) => {
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.innerHTML = `<img src="${d.img}" alt="${d.label}"><div class="card-label">${d.label}</div>`;
+
+      card.addEventListener('click', () => {
+        // 计算点击卡片与当前中心的距离
+        let diff = i - carouselIndex;
+        while (diff > cardCount / 2) diff -= cardCount;
+        while (diff < -cardCount / 2) diff += cardCount;
+
+        // 如果卡片已在中心，打开对应弹窗
+        if (diff === 0) {
+          openModalByLabel(d.label);
+          return;
+        }
+        // 否则切换到该卡片，动画完成后自动打开弹窗
+        targetOffset += diff;
+        carouselIndex = i;
+        resetCarouselSnapTimer();
+        pendingOpenLabel = d.label;
+      });
+
+      carousel.appendChild(card);
+      cardElements.push(card);
+    });
+  }
+
+  function scheduleCarouselSnap() {
+    clearTimeout(carouselSnapTimer);
+    carouselSnapTimer = setTimeout(() => {
+      if (autoRotateCarousel) {
+        targetOffset += 1;
+        carouselIndex = (carouselIndex + 1) % cardCount;
+      }
+      scheduleCarouselSnap();
+    }, carouselSnapInterval);
+  }
+  scheduleCarouselSnap();
+
+  function resetCarouselSnapTimer() {
+    clearTimeout(carouselSnapTimer);
+    scheduleCarouselSnap();
+  }
+
+  // 根据卡片相对中心的偏移量计算视觉参数
+  function getCardProps(offset) {
+    const absOff = Math.abs(offset);
+    if (absOff === 0) {
+      return { x: 0, z: 0, scale: centerScale, blur: centerBlur, opacity: 1, rotateY: 0 };
+    }
+    // 偏移1 → 第一层侧面
+    // 偏移2+ → 更远侧面
+    const sign = offset > 0 ? 1 : -1;
+    let x, z, scale, blur, opacity, rotateY;
+
+    if (absOff <= 1) {
+      const t = absOff;
+      x = sign * t * centerGap;
+      z = -t * 80;
+      scale = centerScale + (sideScale - centerScale) * t;
+      blur = centerBlur + (sideBlur - centerBlur) * t;
+      opacity = 1 - t * 0.2;
+      rotateY = 0;
+    } else if (absOff <= 2) {
+      const t = absOff - 1;
+      x = sign * (centerGap + t * sideGap);
+      z = -80 - t * 60;
+      scale = sideScale + (farScale - sideScale) * t;
+      blur = sideBlur + (farBlur - sideBlur) * t;
+      opacity = 0.8 - t * 0.25;
+      rotateY = 0;
+    } else {
+      const t = Math.min(absOff - 2, 1);
+      x = sign * (centerGap + sideGap + t * sideGap);
+      z = -140 - t * 40;
+      scale = farScale - t * 0.1;
+      blur = farBlur + t * 2;
+      opacity = 0.55 - t * 0.35;
+      rotateY = 0;
+    }
+    return { x, z, scale, blur, opacity, rotateY };
+  }
+
+  function updateCarousel() {
+    currentOffset += (targetOffset - currentOffset) * 0.14;
+
+    cardElements.forEach((card, i) => {
+      // 计算该卡片相对当前中心的偏移（考虑循环）
+      let diff = i - carouselIndex + (targetOffset - carouselIndex > 0 ? 1 : 0);
+      // 用连续偏移计算
+      let relOffset = i - currentOffset;
+      // 循环归一化到 -cardCount/2 ~ cardCount/2
+      while (relOffset > cardCount / 2) relOffset -= cardCount;
+      while (relOffset < -cardCount / 2) relOffset += cardCount;
+
+      const props = getCardProps(relOffset);
+      const absRel = Math.abs(relOffset);
+
+      card.style.transform = `translate(-50%, -50%) translateX(${props.x}px) translateZ(${props.z}px) scale(${props.scale}) rotateY(${props.rotateY}deg)`;
+      card.style.filter = `blur(${props.blur}px)`;
+      card.style.opacity = props.opacity;
+      card.style.zIndex = Math.round(100 - absRel * 20);
+      card.style.borderColor = absRel < 0.5
+        ? 'rgba(255,255,255,0.4)'
+        : 'rgba(255,255,255,0.12)';
+    });
+
+    // 检测动画是否完成，如果是则打开待处理的弹窗
+    if (pendingOpenLabel && Math.abs(targetOffset - currentOffset) < 0.05) {
+      const label = pendingOpenLabel;
+      pendingOpenLabel = null;
+      openModalByLabel(label);
+    }
+
+    requestAnimationFrame(updateCarousel);
+  }
+
+  createCards();
+  updateCarousel();
+
+  // ===== 滚轮事件 =====
+  let wheelLock = false;
+
+  window.addEventListener('wheel', e => {
+    if (wheelLock) return;
+
+    // 弹窗打开时 → 控制弹窗轮播
+    if (activeModal) {
+      e.preventDefault();
+      const dir = e.deltaY > 0 ? 1 : -1;
+      activeModal.slideTo(dir);
+      return;
+    }
+
+    // 第四页且鼠标在卡片上 → 切换卡片
+    if (isMouseOnCard() && currentPage === 3) {
+      e.preventDefault();
+      wheelLock = true;
+      setTimeout(() => wheelLock = false, 150);
+      const dir = e.deltaY > 0 ? 1 : -1;
+      targetOffset += dir;
+      carouselIndex = (carouselIndex + dir + cardCount) % cardCount;
+      resetCarouselSnapTimer();
+      pendingOpenLabel = null; // 滚轮切换时清除待打开弹窗
+      return;
+    }
+
+    // 否则翻页
+    wheelLock = true;
+    setTimeout(() => wheelLock = false, 1000);
+    if (e.deltaY > 0) goPage(currentPage + 1);
+    else goPage(currentPage - 1);
+  }, { passive: false });
+
+  // 触摸翻页
+  let touchStartY = 0;
+  window.addEventListener('touchstart', e => { touchStartY = e.touches[0].clientY; });
+  window.addEventListener('touchend', e => {
+    const diff = touchStartY - e.changedTouches[0].clientY;
+    if (Math.abs(diff) > 50) {
+      if (diff > 0) goPage(currentPage + 1);
+      else goPage(currentPage - 1);
+    }
+  });
+
+  // 键盘翻页
+  window.addEventListener('keydown', e => {
+    if (e.key === 'ArrowDown' || e.key === ' ') goPage(currentPage + 1);
+    if (e.key === 'ArrowUp') goPage(currentPage - 1);
+    if (e.key === 'Escape') closeActiveModal();
+  });
+
+  // ===== 通用 Cover Flow 弹窗 =====
+  let activeModal = null;
+
+  function closeActiveModal() {
+    if (activeModal) {
+      activeModal.close();
+      activeModal = null;
+    }
+  }
+
+  function createCoverFlowModal(modalId, images) {
+    const modal = document.getElementById(modalId);
+    const closeBtn = modal.querySelector('.modal-close');
+    const carouselEl = modal.querySelector('.modal-carousel');
+    const dotsContainer = modal.querySelector('.modal-carousel-dots');
+    const count = images.length;
+    let index = 0;
+    let currentOffset = 0;
+    let targetOffset = 0;
+    let items = [];
+    let animating = false;
+
+    const centerGap = 200;
+    const sideGap = 140;
+
+    // 创建轮播项
+    carouselEl.innerHTML = '';
+    items = [];
+    images.forEach(src => {
+      const item = document.createElement('div');
+      item.className = 'modal-carousel-item';
+      item.innerHTML = `<img src="${src}" alt="">`;
+      carouselEl.appendChild(item);
+      items.push(item);
+    });
+
+    // 生成指示点
+    dotsContainer.innerHTML = '';
+    for (let i = 0; i < count; i++) {
+      const dot = document.createElement('span');
+      if (i === 0) dot.classList.add('active');
+      dotsContainer.appendChild(dot);
+    }
+
+    function updateDots() {
+      const realIdx = ((targetOffset % count) + count) % count;
+      dotsContainer.querySelectorAll('span').forEach((d, i) => {
+        d.classList.toggle('active', i === realIdx);
+      });
+    }
+
+    function getProps(offset) {
+      const absOff = Math.abs(offset);
+      const sign = offset > 0 ? 1 : -1;
+      let x, z, scale, blur, opacity;
+
+      if (absOff <= 1) {
+        const t = absOff;
+        x = sign * t * centerGap;
+        z = -t * 60;
+        scale = 1 + (0.7 - 1) * t;
+        blur = t * 2;
+        opacity = 1 - t * 0.2;
+      } else if (absOff <= 2) {
+        const t = absOff - 1;
+        x = sign * (centerGap + t * sideGap);
+        z = -60 - t * 40;
+        scale = 0.7 + (0.5 - 0.7) * t;
+        blur = 2 + t * 3;
+        opacity = 0.8 - t * 0.3;
+      } else {
+        const t = Math.min(absOff - 2, 1);
+        x = sign * (centerGap + sideGap + t * sideGap);
+        z = -100 - t * 30;
+        scale = 0.5 - t * 0.1;
+        blur = 5 + t * 2;
+        opacity = 0.5 - t * 0.4;
+      }
+      return { x, z, scale, blur, opacity };
+    }
+
+    function updateCarousel() {
+      currentOffset += (targetOffset - currentOffset) * 0.14;
+
+      items.forEach((item, i) => {
+        let relOffset = i - currentOffset;
+        while (relOffset > count / 2) relOffset -= count;
+        while (relOffset < -count / 2) relOffset += count;
+
+        const props = getProps(relOffset);
+        const absRel = Math.abs(relOffset);
+
+        item.style.transform = `translate(-50%, -50%) translateX(${props.x}px) translateZ(${props.z}px) scale(${props.scale})`;
+        item.style.filter = `blur(${props.blur}px)`;
+        item.style.opacity = props.opacity;
+        item.style.zIndex = Math.round(100 - absRel * 20);
+      });
+
+      updateDots();
+      requestAnimationFrame(updateCarousel);
+    }
+
+    updateCarousel();
+
+    function slideTo(dir) {
+      if (animating) return;
+      animating = true;
+      targetOffset += dir;
+      index = ((index + dir) % count + count) % count;
+      setTimeout(() => { animating = false; }, 400);
+    }
+
+    function open() {
+      targetOffset = 0;
+      currentOffset = 0;
+      index = 0;
+      animating = false;
+      modal.classList.add('show');
+      activeModal = instance;
+      autoRotateCarousel = false;
+    }
+
+    function close() {
+      modal.classList.remove('show');
+      if (activeModal === instance) activeModal = null;
+      autoRotateCarousel = true;
+    }
+
+    closeBtn.addEventListener('click', close);
+    modal.addEventListener('click', e => {
+      if (e.target === modal) close();
+    });
+
+    const instance = { open, close, slideTo, modal };
+    return instance;
+  }
+
+  // 创建 QSC 和 SSC 弹窗
+  const qscModalInstance = createCoverFlowModal('qscModal', [
+    'images/K3/qsc1.jpg',
+    'images/K3/qsc2.jpg',
+    'images/K3/qsc3.jpg',
+    'images/K3/qsc4.jpg',
+  ]);
+
+  const sscModalInstance = createCoverFlowModal('sscModal', [
+    'images/K3/ssc1.jpg',
+    'images/K3/ssc2.jpg',
+    'images/K3/ssc3.jpg',
+    'images/K3/ssc4.jpg',
+  ]);
+
+  const fsxModalInstance = createCoverFlowModal('fsxModal', [
+    'images/M7/fsx.jpg',
+    'images/M7/fsx1.jpg',
+    'images/M7/fsx2.jpg',
+  ]);
+
+  const zsxModalInstance = createCoverFlowModal('zsxModal', [
+    'images/M7/zsx.jpg',
+    'images/M7/zsx1.jpg',
+    'images/M7/zsx2.jpg',
+  ]);
+
+  const hsxModalInstance = createCoverFlowModal('hsxModal', [
+    'images/M7/hsx1.jpg',
+    'images/M7/hsx2.jpg',
+    'images/M7/hsx3.jpg',
+  ]);
+
+  function openQscModal() { qscModalInstance.open(); }
+  function openSscModal() { sscModalInstance.open(); }
+  function openFsxModal() { fsxModalInstance.open(); }
+  function openZsxModal() { zsxModalInstance.open(); }
+  function openHsxModal() { hsxModalInstance.open(); }
+
+  function openModalByLabel(label) {
+    if (label === '粗框浅色') { openQscModal(); return; }
+    if (label === '粗框深色') { openSscModal(); return; }
+    if (label === '细框粉色') { openFsxModal(); return; }
+    if (label === '细框棕色') { openZsxModal(); return; }
+    if (label === '黑色细框') { openHsxModal(); return; }
+  }
+
+  // ===== 第五页横向平滑轮播 =====
+  const ringImages = [
+    'images/M7/1.jpg',
+    'images/M7/2.jpg',
+    'images/M7/3.jpg',
+    'images/M7/4.jpg',
+    'images/M7/5.jpg',
+    'images/M7/6.jpg',
+    'images/K3/7.jpg',
+    'images/K3/8.jpg',
+  ];
+  const ringTrack = document.getElementById('ringTrack');
+  let ringAutoTimer = null;
+
+  // 创建轮播项（重复一份实现无缝循环）
+  function createRingItems() {
+    ringTrack.innerHTML = '';
+    [...ringImages, ...ringImages].forEach(src => {
+      const item = document.createElement('div');
+      item.className = 'ring-item';
+      item.innerHTML = `<img src="${src}" alt="">`;
+      ringTrack.appendChild(item);
+    });
+  }
+  createRingItems();
+
+  let ringScrollPos = 0;
+  const ringSpeed = 0.5; // px per frame
+
+  function animateRing() {
+    ringScrollPos += ringSpeed;
+    const singleSetWidth = ringTrack.scrollWidth / 2;
+    if (ringScrollPos >= singleSetWidth) {
+      ringScrollPos -= singleSetWidth;
+    }
+    ringTrack.style.transform = `translateX(${-ringScrollPos}px)`;
+    requestAnimationFrame(animateRing);
+  }
+
+  animateRing();
+</script>
+
+</body>
+</html>
